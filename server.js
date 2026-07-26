@@ -9,6 +9,7 @@ const { createClient } = require('redis');
 
 const app = express();
 app.use(express.json());
+app.use(express.static('public')); // serve halaman test di public/index.html
 
 // Redis client. REDIS_URL didapat dari dashboard Upstash (format rediss://...)
 const redis = createClient({ url: process.env.REDIS_URL });
